@@ -1,0 +1,58 @@
+name: Repair Ajman official source
+on:
+  push:
+    branches: [agent/ajman-official-source-20261129, main]
+    paths: ['service-matrix.json','src/publication/refresh-reviewed-matrix-pages.mjs','content/ajman-official-source-review-2026-11-29.json','.github/workflows/ajman-official-source.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: browser-actions/setup-chrome@v1
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
+      - name: Build source repair preview
+        if: github.ref != 'refs/heads/main'
+        run: npm run build && npm run typecheck
+      - run: node --test scripts/ajman-official-source.test.mjs
+      - name: Preserve every existing fact and execution route
+        if: github.ref != 'refs/heads/main'
+        run: |
+          node --input-type=module - <<'JS'
+          import{readFile,writeFile,mkdir}from'node:fs/promises';import{execFileSync}from'node:child_process';import assert from'node:assert/strict';
+          const read=path=>execFileSync('git',['show','d285b5b2e2c51dd8bbddfa8b201c01cb44f045d9:'+path],{encoding:'utf8',maxBuffer:4000000});
+          const before=JSON.parse(read('service-matrix.json')),after=JSON.parse(await readFile('service-matrix.json','utf8')),a=before.services.find(s=>s.slug==='تأسيس-منشأة-جديدة-في-عجمان'),b=after.services.find(s=>s.slug===a.slug);
+          a.officialCardUrl=b.officialCardUrl;a.evidenceUrl=b.evidenceUrl;a.localizedDetails.en.sourceUrl=b.localizedDetails.en.sourceUrl;assert.deepEqual(after,before);
+          const beforeReg=JSON.parse(read('src/registry/published-services.json')),afterReg=JSON.parse(await readFile('src/registry/published-services.json','utf8')),old=beforeReg.services.find(s=>s.id===b.id),now=afterReg.services.find(s=>s.id===b.id);
+          old.officialInformationUrl=now.officialInformationUrl;old.verification.sourceUrl=now.verification.sourceUrl;old.localizedDetails.en.sourceUrl=now.localizedDetails.en.sourceUrl;
+          assert.deepEqual(afterReg,beforeReg);
+          const snapshot=s=>[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);assert.deepEqual(snapshot(await readFile('sitemap.xml','utf8')),snapshot(read('sitemap.xml')));
+          await mkdir('artifacts/ajman-official-source',{recursive:true});await writeFile('artifacts/ajman-official-source/generated-changes.json',JSON.stringify(execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n'),null,2));
+          console.log({records:afterReg.services.length,sourceAddressOnly:true,executionAndFactsUnchanged:true});
+          JS
+      - name: Verify real browser service pathways
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then export HB_BASE_URL=https://hossambahr.com; fi
+          HB_BROWSER_PATH="$(command -v chrome)" node scripts/ajman-official-source-browser.mjs
+      - name: Commit only generated public outputs
+        if: success() && github.ref != 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          node --input-type=module - <<'JS'
+          import{execFileSync}from'node:child_process';
+          const files=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          const allowed=files.filter(p=>p.endsWith('.html')||p==='src/registry/published-services.json'||p==='sitemap.xml'||/^artifacts\/.*\.json$/.test(p)||/^[^/]+\.json$/.test(p)||p==='intent-search-data.js');
+          for(const p of files)if(!allowed.includes(p))throw Error('Unexpected generated file: '+p);
+          execFileSync('git',['add','--',...allowed,'artifacts/ajman-official-source']);
+          JS
+          git diff --cached --quiet || git commit -m "Publish corrected Ajman government source [skip ci]"
+          git push origin HEAD:agent/ajman-official-source-20261129
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ajman-official-source, path: artifacts/ajman-official-source}
