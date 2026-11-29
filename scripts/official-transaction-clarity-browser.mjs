@@ -8,7 +8,7 @@ const service=registry.find(s=>s.id===entry.serviceId),route=(locale==='en'?'/en
 const page=await browser.newPage({viewport:{width,height:960}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+encodeURI(route),{waitUntil:'networkidle'});
 const faq=page.locator('[data-service-intent-help]');assert.equal(await faq.count(),1);await faq.locator('summary').first().click();
 assert.ok((await faq.innerText()).includes(entry[locale][0].answer));assert.equal(await faq.locator('[data-help-official-source]').getAttribute('href'),entry[locale][0].sourceUrl);
-assert.ok(await page.locator('[data-government-cta="verified"]').count());assert.ok(await page.locator('[data-commercial-cta="verified"]').count());
+assert.equal(await page.locator('.hb-path-official').getAttribute('href'),service.officialCtaUrl);const wa=new URL(await page.locator('.hb-path-assisted').getAttribute('href'));assert.equal(wa.hostname,'wa.me');assert.equal(wa.pathname,'/971503780460');assert.ok(wa.searchParams.get('text').includes(service.id));const review=new URL(await page.locator('.hb-path-track').getAttribute('href'),base);assert.equal(review.pathname,(locale==='en'?'/en':'')+'/contact/');assert.equal(review.searchParams.get('service'),service.slug);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
 if(width===390)await page.screenshot({path:out+'/'+locale+'-'+entry.serviceId.replaceAll(':','-')+'.jpg',fullPage:true,type:'jpeg',quality:80});
 results.push({id:entry.serviceId,locale,width,officialSource:true,governmentAndAssistedPaths:true,noOverflow:true});await page.close();}
