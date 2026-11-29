@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-28T18:37:48.332Z",
+  "generatedAt": "2026-11-29T11:32:27.510Z",
   "services": 203,
   "uniqueOfficialUrls": 251,
   "counts": {
-    "REACHABLE": 190,
+    "REACHABLE": 194,
     "ACCESS_RESTRICTED": 10,
     "TEMPORARILY_UNAVAILABLE": 0,
-    "NETWORK_UNVERIFIED": 51,
+    "NETWORK_UNVERIFIED": 47,
     "BROKEN": 0
   },
   "provenBroken": [],
@@ -785,8 +785,9 @@
         "official-cta",
         "page-official-route"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://freezone.fujairah.ae/ar/registration-process",
+      "result": "REACHABLE"
     },
     {
       "url": "https://fujairah.ae/en/Pages/settingupbusinessinfujairah.aspx",
@@ -892,8 +893,9 @@
         "official-cta",
         "page-official-route"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://mohre.gov.ae/en/services/work-permits-of-golden-visa-holders-2022",
+      "result": "REACHABLE"
     },
     {
       "url": "https://www.mohre.gov.ae/en/services/mission-work-permit-2022",
@@ -903,8 +905,9 @@
       "kinds": [
         "official-information"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://www.mohre.gov.ae/en/services/mission-work-permit-2022",
+      "result": "REACHABLE"
     },
     {
       "url": "https://eservices.mohre.gov.ae/TasheelWeb/services/transactionentry/54",
@@ -1089,8 +1092,9 @@
       "kinds": [
         "official-information"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://www.mohre.gov.ae/en/services/private-tutor-licensing",
+      "result": "REACHABLE"
     },
     {
       "url": "https://publicservices.mohre.gov.ae/UserNotifications/MohrePrivateTeacherWorkPermit",
@@ -2621,9 +2625,7 @@
       ],
       "status": 200,
       "finalUrl": "https://media.ajman.ae/ar/servicecatalog/services/2862",
-      "title": "Request Rejected",
-      "result": "REACHABLE",
-      "verifiedBy": "browser-fallback"
+      "result": "REACHABLE"
     },
     {
       "url": "https://eservices.ajmanded.ae/en/Account/Login?ReturnUrl=%2Fen%2Fnewestablishment",
