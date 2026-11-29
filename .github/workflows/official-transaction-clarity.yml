@@ -2,7 +2,7 @@ name: Official transaction clarity
 on:
   push:
     branches: [agent/official-transaction-clarity-20261129, main]
-    paths: ['content/service-intent-help.json','src/publication/service-answer-guides.mjs','src/publication/apply-service-answer-guides.mjs','src/publication/sanitize-sitemap.mjs','.github/workflows/official-transaction-clarity.yml']
+    paths: ['scripts/official-transaction-clarity*','content/service-intent-help.json','src/publication/service-answer-guides.mjs','src/publication/apply-service-answer-guides.mjs','src/publication/sanitize-sitemap.mjs','.github/workflows/official-transaction-clarity.yml']
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
