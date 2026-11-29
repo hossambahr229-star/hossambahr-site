@@ -1,0 +1,37 @@
+{
+  "reviewedAt": "2026-11-29",
+  "scope": "Selection help for five existing partial service pages. Government detail verification flags, source catalog, fees and execution destinations remain unchanged.",
+  "sources": [
+    {
+      "serviceIds": [
+        "directory:residency:55",
+        "directory:residency:56"
+      ],
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/track-visa-application-and-validity",
+      "finding": "The official guide separates tracking pending applications from issue/expiry validity checks and distinguishes Dubai GDRFA from ICP's other six emirates."
+    },
+    {
+      "serviceIds": [
+        "directory:residency:5"
+      ],
+      "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5f",
+      "finding": "Request accompanies ID application; decision can be accept/reject. No fee section in readable card; not interpreted as free."
+    },
+    {
+      "serviceIds": [
+        "directory:residency:6"
+      ],
+      "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5e",
+      "finding": "Refundable issuance amounts are receipt-specific; application/smart fees excluded. No distinct refund-request price published."
+    },
+    {
+      "serviceIds": [
+        "directory:residency:16"
+      ],
+      "url": "https://icp.gov.ae/services-details/?serviceid=68e353815ae59b0011738413",
+      "finding": "Some listed documents refer to profession changes; applicability to report-only requests remains unclear. No completion duration in readable card."
+    }
+  ],
+  "partialServicesPromoted": 0,
+  "faqSchemaAdded": false
+}

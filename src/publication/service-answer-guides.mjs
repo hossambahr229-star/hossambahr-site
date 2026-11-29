@@ -14,7 +14,14 @@ export function relatedTransactionCandidates(service,services,aliases=[]){
  const byId=new Map(services.map(s=>[s.id,s])),byRoute=new Map(services.map(s=>[decodeURIComponent(s.internalRoute),s]));
  const found=new Map();for(const id of service.relatedServiceIds||[]){let t=byId.get(id);if(!t)continue;const alias=aliases.find(a=>a.slug===t.slug);if(alias)t=byRoute.get(decodeURIComponent(alias.target));if(!t||t.id===service.id||t.authority.id!==service.authority.id||t.emirate!==service.emirate||t.classification.main!==service.classification.main)continue;found.set(t.id,t);}return [...found.values()].slice(0,3);
 }
+export function helpSourceLink(question){
+ if(!question.sourceUrl)return '';
+ const url=new URL(question.sourceUrl);
+ if(url.protocol!=='https:'||url.username||url.password||!(url.hostname==='u.ae'||url.hostname.endsWith('.gov.ae')))throw Error('Unverified help source destination');
+ if(!question.sourceLabel)throw Error('Missing localized help source label');
+ return '<p><a data-help-official-source href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer">'+esc(question.sourceLabel)+'</a></p>';
+}
 export function renderTransactionHelp(entry,locale,officialUrl){
  if(!entry)return'';const en=locale==='en';
- return '<section class="detail-section hb-intent-help" data-service-intent-help><h2>'+(en?'Choose the right transaction':'اختيار المعاملة الصحيحة')+'</h2>'+entry[locale].map(q=>'<details><summary>'+esc(q.question)+'</summary><p>'+esc(q.answer)+'</p></details>').join('')+'<p><a href="'+esc(officialUrl)+'" target="_blank" rel="noopener noreferrer">'+(en?'Check the government source for current requirements ↗':'راجع المصدر الحكومي للمتطلبات الحالية ↗')+'</a></p></section>';
+ return '<section class="detail-section hb-intent-help" data-service-intent-help><h2>'+(en?'Choose the right transaction':'اختيار المعاملة الصحيحة')+'</h2>'+entry[locale].map(q=>'<details><summary>'+esc(q.question)+'</summary><p>'+esc(q.answer)+'</p>'+helpSourceLink(q)+'</details>').join('')+'<p><a href="'+esc(officialUrl)+'" target="_blank" rel="noopener noreferrer">'+(en?'Check the government source for current requirements ↗':'راجع المصدر الحكومي للمتطلبات الحالية ↗')+'</a></p></section>';
 }
