@@ -301,6 +301,111 @@
           "answer": "Do not assume your site matches every other case. Review the system type, site and requirements published in the service's official source."
         }
       ]
+    },
+    {
+      "serviceId": "directory:residency:56",
+      "evidence": "OFFICIAL_SOURCE_REVIEW_WITH_UNRESOLVED_FIELDS_PRESERVED",
+      "reviewedAt": "2026-11-29",
+      "ar": [
+        {
+          "question": "هل متابعة الطلب هي فحص صلاحية الملف؟",
+          "answer": "متابعة الطلب لمعرفة تقدّم معاملة قُدّمت، أما الصلاحية فلفحص تاريخي الإصدار والانتهاء بعد صدور التأشيرة أو الإقامة. استخدم ICP لملف صادر من إحدى الإمارات الست خارج دبي؛ اختر GDRFA لملف دبي. يوفّر الدليل الحكومي رابطَي المتابعة والصلاحية.",
+          "sourceUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/track-visa-application-and-validity",
+          "sourceLabel": "الإرشاد الحكومي الذي يوضح الفرق ↗"
+        }
+      ],
+      "en": [
+        {
+          "question": "Is application tracking the same as file validity?",
+          "answer": "Tracking checks a submitted request. Validity checks an issued visa or residence's issue and expiry dates. Use ICP for files issued outside Dubai and GDRFA for Dubai. The government guide links to both checks.",
+          "sourceUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/track-visa-application-and-validity",
+          "sourceLabel": "Government guidance for this distinction ↗"
+        }
+      ]
+    },
+    {
+      "serviceId": "directory:residency:55",
+      "evidence": "OFFICIAL_SOURCE_REVIEW_WITH_UNRESOLVED_FIELDS_PRESERVED",
+      "reviewedAt": "2026-11-29",
+      "ar": [
+        {
+          "question": "أتابع ملف دبي أم ملفًا صادرًا من إمارة أخرى؟",
+          "answer": "ملف دبي يتبع GDRFA، أما ملفات الإمارات الست الأخرى فتتبع ICP. حدّد أيضًا هل تريد متابعة طلب جارٍ أم فحص صلاحية وثيقة صادرة؛ يعرض الدليل الحكومي المسار المناسب لكل غرض.",
+          "sourceUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/track-visa-application-and-validity",
+          "sourceLabel": "الإرشاد الحكومي الذي يوضح الفرق ↗"
+        }
+      ],
+      "en": [
+        {
+          "question": "Should I track a Dubai file or a file from another emirate?",
+          "answer": "Use GDRFA for Dubai files and ICP for the other six emirates. Also distinguish a pending request from validity of an issued document; the government guide provides the relevant routes.",
+          "sourceUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/track-visa-application-and-validity",
+          "sourceLabel": "Government guidance for this distinction ↗"
+        }
+      ]
+    },
+    {
+      "serviceId": "directory:residency:6",
+      "evidence": "OFFICIAL_SOURCE_REVIEW_WITH_UNRESOLVED_FIELDS_PRESERVED",
+      "reviewedAt": "2026-11-29",
+      "ar": [
+        {
+          "question": "هل كل المبالغ المدفوعة قابلة للاسترداد، وهل الطلب مجاني؟",
+          "answer": "تحدد بطاقة ICP رسوم الإصدار القابلة للاسترداد بالإيصال، وتستثني رسوم الطلب والخدمات الذكية. لا تنشر البطاقة المقروءة رسمًا مستقلًا لطلب الاسترداد؛ لذلك لا نؤكد أنه مجاني ولا نَعِد باسترداد كل المبلغ.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5e",
+          "sourceLabel": "الإرشاد الحكومي الذي يوضح الفرق ↗"
+        }
+      ],
+      "en": [
+        {
+          "question": "Can I recover every payment, and is the refund request free?",
+          "answer": "ICP identifies refundable issuance fees on the receipt and excludes application and smart-service fees. The reviewed card publishes no separate refund-request fee, so we do not claim a free request or a full refund.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5e",
+          "sourceLabel": "Government guidance for this distinction ↗"
+        }
+      ]
+    },
+    {
+      "serviceId": "directory:residency:5",
+      "evidence": "OFFICIAL_SOURCE_REVIEW_WITH_UNRESOLVED_FIELDS_PRESERVED",
+      "reviewedAt": "2026-11-29",
+      "ar": [
+        {
+          "question": "هل الإعفاء تلقائي بمجرد تقديم الطلب؟",
+          "answer": "يُقدَّم طلب الإعفاء مرتبطًا بطلب الهوية، وتراجعه الجهة للقبول أو الرفض. أرفق ما يثبت الحالة وفق شروط ICP. لم يُنشر رسم للطلب في البطاقة المقروءة؛ لا يعني ذلك أن الرسم صفر أو أن الإعفاء مضمون.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5f",
+          "sourceLabel": "الإرشاد الحكومي الذي يوضح الفرق ↗"
+        }
+      ],
+      "en": [
+        {
+          "question": "Is a late-fee exemption automatic when I apply?",
+          "answer": "The exemption request accompanies the ID application and is reviewed for acceptance or rejection. Supply evidence for your case under ICP's conditions. No request fee appears in the reviewed card; that does not establish a zero fee or guaranteed exemption.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5f",
+          "sourceLabel": "Government guidance for this distinction ↗"
+        }
+      ]
+    },
+    {
+      "serviceId": "directory:residency:16",
+      "evidence": "OFFICIAL_SOURCE_REVIEW_WITH_UNRESOLVED_FIELDS_PRESERVED",
+      "reviewedAt": "2026-11-29",
+      "ar": [
+        {
+          "question": "هل أحتاج كل مستند ظاهر في بطاقة التقرير؟",
+          "answer": "تعرض بطاقة التقرير مستندات يتصل بعضها بتعديل المهنة. لم نتحقق من انطباقها كلها على طباعة التقرير؛ أكّد المطلوب لحالتك مع ICP. كذلك لا تنشر البطاقة المقروءة مدة إنجاز للتقرير، فلا نَعِد بموعد محدد.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=68e353815ae59b0011738413",
+          "sourceLabel": "الإرشاد الحكومي الذي يوضح الفرق ↗"
+        }
+      ],
+      "en": [
+        {
+          "question": "Do I need every document shown on the report card?",
+          "answer": "Some documents on the report card refer to profession changes. Their applicability to printing this report remains unconfirmed; check your case with ICP. The reviewed card also gives no report completion time, so no deadline is promised.",
+          "sourceUrl": "https://icp.gov.ae/services-details/?serviceid=68e353815ae59b0011738413",
+          "sourceLabel": "Government guidance for this distinction ↗"
+        }
+      ]
     }
   ]
 }

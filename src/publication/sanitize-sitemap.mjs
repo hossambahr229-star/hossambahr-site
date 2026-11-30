@@ -184,13 +184,13 @@ const searchLastmod=applySearchReleaseLastmod(kept,searchReview,origin);
 report.searchPresentationLastmodUpdated=searchLastmod.changed;
 report.searchPresentationLaterDatesPreserved=searchLastmod.preservedLater;
 report.searchPresentationReleaseDate=searchReview?.date??null;
-let answerReview=null;
+let answerReviews=[];
 try{
  const release=JSON.parse(await readFile(resolve(root,'artifacts/service-answer-guides/report.json'),'utf8'));
  if(release.source!=='APPROVED_REGISTRY_RELATIONS_AND_CURATED_TRANSACTION_DISTINCTIONS'||release.governmentFactsChanged!==false)throw Error('Missing answer-guide release provenance');
- answerReview={date:release.releaseDate,routes:release.pages.filter(p=>p.contentChanged).map(p=>p.route)};
+ const grouped=new Map();for(const page of release.pages.filter(p=>p.contentChanged)){const date=page.contentReviewedAt||release.releaseDate;if(!grouped.has(date))grouped.set(date,[]);grouped.get(date).push(page.route);}answerReviews=[...grouped].map(([date,routes])=>({date,routes}));
 }catch(error){if(error.code!=='ENOENT')throw error;}
-const answerLastmod=applySearchReleaseLastmod(searchLastmod.blocks,answerReview,origin);
+let answerLastmod={blocks:searchLastmod.blocks,changed:0};for(const review of answerReviews){const result=applySearchReleaseLastmod(answerLastmod.blocks,review,origin);answerLastmod={blocks:result.blocks,changed:answerLastmod.changed+result.changed};}
 report.answerGuideLastmodUpdated=answerLastmod.changed;
 const scopedPublicRelease=new Map([['/','2026-11-23'],['/en/','2026-11-23'],['/services/','2026-11-23'],['/en/services/','2026-11-22'],['/en/privacy/','2026-11-22'],['/en/faq/','2026-11-22']]);
 const finalBlocks=answerLastmod.blocks.map(block=>{

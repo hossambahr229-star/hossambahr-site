@@ -1,0 +1,63 @@
+name: Official transaction clarity
+on:
+  push:
+    branches: [agent/official-transaction-clarity-20261129, main]
+    paths: ['scripts/official-transaction-clarity*','content/service-intent-help.json','src/publication/service-answer-guides.mjs','src/publication/apply-service-answer-guides.mjs','src/publication/sanitize-sitemap.mjs','.github/workflows/official-transaction-clarity.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: browser-actions/setup-chrome@v1
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
+      - name: Rebuild only the preview
+        if: github.ref != 'refs/heads/main'
+        run: npm run build && npm run typecheck
+      - run: node --test scripts/official-transaction-clarity.test.mjs
+      - name: Preserve source facts, identity and unrelated modification dates
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git diff --exit-code 8d2aa77f1e2f131c360397f0f202519c2ee4d176 -- service-matrix.json src/registry/published-services.json transaction-discovery-data.json index.html en/index.html
+          node --input-type=module - <<'JS'
+          import{readFile}from'node:fs/promises';import{execFileSync}from'node:child_process';import assert from'node:assert/strict';
+          const reg=JSON.parse(await readFile('src/registry/published-services.json','utf8')).services,help=JSON.parse(await readFile('content/service-intent-help.json','utf8')).entries.filter(e=>e.reviewedAt==='2026-11-29');
+          const affected=new Set(help.flatMap(e=>{const s=reg.find(s=>s.id===e.serviceId);return[s.internalRoute,'/en'+s.internalRoute];}).map(p=>decodeURI(p)));
+          const before=execFileSync('git',['show','8d2aa77f1e2f131c360397f0f202519c2ee4d176:sitemap.xml'],{encoding:'utf8'}),after=await readFile('sitemap.xml','utf8');
+          const blocks=s=>new Map([...s.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>[decodeURI(m[0].match(/<loc>(.*?)<\/loc>/)[1]),m[0]]));
+          const a=blocks(before),b=blocks(after);assert.deepEqual([...a.keys()],[...b.keys()]);let changed=0;for(const[url,block]of b){if(a.get(url)===block)continue;assert.ok(affected.has(decodeURI(new URL(url).pathname)),url);assert.match(block,/<lastmod>2026-11-29<\/lastmod>/);changed++;}console.log({indexableURLs:b.size,lastmodChanges:changed,eligibleChangedPages:affected.size});
+          JS
+      - name: Wait for exact Production pages
+        if: github.ref == 'refs/heads/main'
+        run: |
+          node --input-type=module - <<'JS'
+          import{readFile}from'node:fs/promises';import assert from'node:assert/strict';
+          const reg=JSON.parse(await readFile('src/registry/published-services.json','utf8')).services,help=JSON.parse(await readFile('content/service-intent-help.json','utf8')).entries.filter(e=>e.reviewedAt==='2026-11-29');
+          const routes=help.flatMap(e=>{const s=reg.find(s=>s.id===e.serviceId);return[s.internalRoute,'/en'+s.internalRoute];});
+          let ready=false;for(let attempt=0;attempt<36;attempt++){try{for(const route of routes){const response=await fetch('https://hossambahr.com'+encodeURI(route)+'?clarity='+process.env.GITHUB_SHA,{signal:AbortSignal.timeout(15000)});assert.equal(response.status,200);assert.equal(await response.text(),await readFile(decodeURI(route.slice(1))+'index.html','utf8'));}ready=true;break;}catch{await new Promise(r=>setTimeout(r,10000));}}assert.ok(ready,'Exact release not published');console.log({revision:process.env.GITHUB_SHA,exactPages:routes.length});
+          JS
+      - name: Real browser acceptance
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then export HB_BASE_URL=https://hossambahr.com; fi
+          HB_BROWSER_PATH="$(command -v chrome)" node scripts/official-transaction-clarity-browser.mjs
+      - name: Commit only verified generated service help and sitemap
+        if: success() && github.ref != 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          node --input-type=module - <<'JS'
+          import{readFile}from'node:fs/promises';import{execFileSync}from'node:child_process';
+          const reg=JSON.parse(await readFile('src/registry/published-services.json','utf8')).services,help=JSON.parse(await readFile('content/service-intent-help.json','utf8')).entries.filter(e=>e.reviewedAt==='2026-11-29');
+          const files=help.flatMap(e=>{const s=reg.find(s=>s.id===e.serviceId);return[s.internalRoute,'/en'+s.internalRoute];}).map(route=>decodeURI(route.slice(1))+'index.html');
+          execFileSync('git',['add','--',...files,'sitemap.xml','artifacts/service-answer-guides','artifacts/official-transaction-clarity']);
+          JS
+          git diff --cached --quiet || git commit -m "Publish verified service selection help [skip ci]"
+          git push origin HEAD:agent/official-transaction-clarity-20261129
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: official-transaction-clarity, path: artifacts/official-transaction-clarity}
