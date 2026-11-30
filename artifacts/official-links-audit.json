@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-29T11:32:27.510Z",
+  "generatedAt": "2026-11-30T06:04:59.771Z",
   "services": 203,
   "uniqueOfficialUrls": 251,
   "counts": {
-    "REACHABLE": 194,
+    "REACHABLE": 191,
     "ACCESS_RESTRICTED": 10,
     "TEMPORARILY_UNAVAILABLE": 0,
-    "NETWORK_UNVERIFIED": 47,
+    "NETWORK_UNVERIFIED": 50,
     "BROKEN": 0
   },
   "provenBroken": [],
@@ -1116,9 +1116,8 @@
       "kinds": [
         "official-information"
       ],
-      "status": 200,
-      "finalUrl": "https://www.mohre.gov.ae/en/services/work-permit-for-uae-national-trainees-2022",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://eservices.mohre.gov.ae/TasheelWeb/services/transactionentry/232",
@@ -1219,9 +1218,8 @@
         "official-cta",
         "page-official-route"
       ],
-      "status": 200,
-      "finalUrl": "https://www.mohre.gov.ae/en/services/open-farmestate-sponsorship-file-for-domestic-sponsor",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.mohre.gov.ae/en/services/part-time-work-permit-2022",
@@ -1231,9 +1229,8 @@
       "kinds": [
         "official-information"
       ],
-      "status": 200,
-      "finalUrl": "https://www.mohre.gov.ae/en/services/part-time-work-permit-2022",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://eservices.mohre.gov.ae/TasheelWeb/services/transactionentry/184",
@@ -2625,7 +2622,9 @@
       ],
       "status": 200,
       "finalUrl": "https://media.ajman.ae/ar/servicecatalog/services/2862",
-      "result": "REACHABLE"
+      "title": "Request Rejected",
+      "result": "REACHABLE",
+      "verifiedBy": "browser-fallback"
     },
     {
       "url": "https://eservices.ajmanded.ae/en/Account/Login?ReturnUrl=%2Fen%2Fnewestablishment",
