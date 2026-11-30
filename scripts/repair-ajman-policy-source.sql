@@ -22,5 +22,6 @@ begin
  update public.hb_policy_versions set status='retired',effective_until=now() where id=p.id;
  insert into public.hb_policy_versions(policy_key,jurisdiction_id,version,effective_from,status,rules,source_ids,reviewed_by,reviewed_at,country_pack_id)
  values(p.policy_key,p.jurisdiction_id,p.version+1,now(),'active',rules_next,ids_next,tag,now(),p.country_pack_id);
+ update public.hb_policy_sources set active=false where id=s.id and not exists(select 1 from public.hb_policy_versions v where v.status='active' and s.id=any(v.source_ids));
 end $repair$;
 commit;
