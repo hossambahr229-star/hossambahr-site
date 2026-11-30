@@ -32,7 +32,7 @@ jobs:
           old.officialInformationUrl=now.officialInformationUrl;old.verification.sourceUrl=now.verification.sourceUrl;old.localizedDetails.en.sourceUrl=now.localizedDetails.en.sourceUrl;
           assert.deepEqual(afterReg,beforeReg);
           const snapshot=s=>[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);assert.deepEqual(snapshot(await readFile('sitemap.xml','utf8')),snapshot(read('sitemap.xml')));
-          await mkdir('artifacts/ajman-official-source',{recursive:true});await writeFile('artifacts/ajman-official-source/generated-changes.json',JSON.stringify(execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n'),null,2));
+          await mkdir('artifacts/ajman-official-source',{recursive:true});await writeFile('artifacts/ajman-official-source/generated-changes.json',JSON.stringify(execFileSync('git',['diff','--name-only','-z'],{encoding:'utf8'}).split('\0'),null,2));
           console.log({records:afterReg.services.length,sourceAddressOnly:true,executionAndFactsUnchanged:true});
           JS
       - name: Verify real browser service pathways
@@ -46,7 +46,7 @@ jobs:
           git config user.email github-actions[bot]@users.noreply.github.com
           node --input-type=module - <<'JS'
           import{execFileSync}from'node:child_process';
-          const files=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          const files=execFileSync('git',['diff','--name-only','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
           const allowed=files.filter(p=>p.endsWith('.html')||p==='src/registry/published-services.json'||p==='sitemap.xml'||/^artifacts\/.*\.json$/.test(p)||/^[^/]+\.json$/.test(p)||p==='intent-search-data.js'||p==='artifacts/service-search-presentation/keyword-matrix.csv');
           for(const p of files)if(!allowed.includes(p))throw Error('Unexpected generated file: '+p);
           execFileSync('git',['add','--',...allowed,'artifacts/ajman-official-source']);
