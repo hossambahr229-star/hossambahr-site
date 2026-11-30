@@ -51,7 +51,7 @@ jobs:
           node --input-type=module - <<'JS'
           import{execFileSync}from'node:child_process';
           const files=execFileSync('git',['diff','--name-only','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
-          const allowed=files.filter(p=>p.endsWith('.html')||p==='src/registry/published-services.json'||p==='sitemap.xml'||/^artifacts\/.*\.json$/.test(p)||/^[^/]+\.json$/.test(p)||p==='intent-search-data.js'||p==='artifacts/service-search-presentation/keyword-matrix.csv');
+          const allowed=files.filter(p=>p.endsWith('.html')||p==='src/registry/published-services.json'||p==='sitemap.xml'||/^artifacts\/.*\.json$/.test(p)||/^[^/]+\.json$/.test(p)||p==='intent-search-data.js'||p==='artifacts/service-search-presentation/keyword-matrix.csv'||/^artifacts\/official-transaction-clarity\/(ar|en)-directory-residency-(5|6|16|55|56)\.jpg$/.test(p));
           for(const p of files)if(!allowed.includes(p))throw Error('Unexpected generated file: '+p);
           execFileSync('git',['add','--',...allowed,'artifacts/ajman-official-source','artifacts/official-transaction-clarity']);
           JS
