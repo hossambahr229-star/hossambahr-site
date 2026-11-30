@@ -11,14 +11,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
+        with: {fetch-depth: 1}
       - uses: actions/setup-node@v4
         with: {node-version: '24'}
       - uses: browser-actions/setup-chrome@v1
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
       - name: Build source repair preview
         if: github.ref != 'refs/heads/main'
-        run: npm run build && npm run typecheck
+        run: git fetch --depth=1 origin d285b5b2e2c51dd8bbddfa8b201c01cb44f045d9 && npm run build && npm run typecheck
       - run: node --test scripts/ajman-official-source.test.mjs
       - name: Preserve every existing fact and execution route
         if: github.ref != 'refs/heads/main'
@@ -52,6 +52,8 @@ jobs:
           execFileSync('git',['add','--',...allowed,'artifacts/ajman-official-source']);
           JS
           git diff --cached --quiet || git commit -m "Publish corrected Ajman government source [skip ci]"
+          git fetch --depth=50 origin agent/ajman-official-source-20261129
+          git rebase origin/agent/ajman-official-source-20261129
           git push origin HEAD:agent/ajman-official-source-20261129
       - uses: actions/upload-artifact@v4
         if: always()
