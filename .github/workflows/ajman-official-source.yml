@@ -2,7 +2,7 @@ name: Repair Ajman official source
 on:
   push:
     branches: [agent/ajman-official-source-20261129, main]
-    paths: ['scripts/ajman-official-source*','service-matrix.json','src/publication/refresh-reviewed-matrix-pages.mjs','content/ajman-official-source-review-2026-11-29.json','.github/workflows/ajman-official-source.yml']
+    paths: ['scripts/ajman-official-source*','service-matrix.json','src/publication/**','content/ajman-official-source-review-2026-11-29.json','.github/workflows/ajman-official-source.yml']
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
