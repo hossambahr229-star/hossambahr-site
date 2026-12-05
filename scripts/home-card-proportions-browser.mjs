@@ -7,6 +7,8 @@ try{
 for(const en of[false,true])for(const width of[320,360,390,430,768,1024,1366,1440]){
  const locale=en?'en':'ar',p=en?'/en':'',page=await browser.newPage({viewport:{width,height:960},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+p+'/',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+ // Visit the below-fold assistant before a full-page capture so native lazy loading is exercised.
+ await page.locator('.ah-assistant>img').scrollIntoViewIfNeeded();await page.locator('.ah-assistant>img').evaluate(img=>img.decode());await page.evaluate(()=>window.scrollTo(0,0));assert.ok(await page.locator('.ah-assistant>img').evaluate(img=>img.complete&&img.naturalWidth>0));
  const cards=await page.locator('.ah-area-card').evaluateAll(nodes=>nodes.map(el=>({key:el.dataset.homeArea,visible:[...el.querySelectorAll(':scope>nav>a')].map(a=>({slug:a.dataset.homeService,href:a.getAttribute('href'),text:a.textContent,accessible:a.getAttribute('aria-label'),title:a.title})),expanded:[...el.querySelectorAll('.ah-area-all ul a')].map(a=>({slug:a.dataset.homeService,href:a.getAttribute('href'),text:a.textContent}))})));
  assert.equal(cards.length,12);
  for(const [i,card]of cards.entries()){const group=model.areas[i],expected=group.records.slice(0,['business','approvals'].includes(group.key)?5:3);assert.equal(card.key,group.key);
