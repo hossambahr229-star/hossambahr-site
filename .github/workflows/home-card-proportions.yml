@@ -1,0 +1,60 @@
+name: Homepage card proportions
+on:
+  push:
+    branches: [agent/home-card-proportions-20261205, main]
+    paths: ['approved-home.css','src/design/approved-home.mjs','src/publication/sanitize-sitemap.mjs','scripts/home-card-proportions*','qa/reference/home-card-baseline-20261205.json','.github/workflows/home-card-proportions.yml']
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: browser-actions/setup-chrome@v1
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
+      - name: Rebuild preview from publication owners
+        if: github.ref != 'refs/heads/main'
+        run: git fetch --depth=1 origin e6e7c132c2fff90282974cc6ccad0d068cdd0e11 && npm run build && npm run typecheck
+      - run: node --test test/architecture/home-card-proportions.test.mjs
+      - name: Preserve catalog and every service page
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git diff --exit-code e6e7c132c2fff90282974cc6ccad0d068cdd0e11 -- service-matrix.json src/registry/published-services.json transaction-discovery-data.json platform-summary.json services en/services authorities en/authorities
+          node --input-type=module - <<'JS'
+          import{readFile}from'node:fs/promises';import{execFileSync}from'node:child_process';import assert from'node:assert/strict';
+          const before=execFileSync('git',['show','e6e7c132c2fff90282974cc6ccad0d068cdd0e11:sitemap.xml'],{encoding:'utf8'}),after=await readFile('sitemap.xml','utf8'),blocks=s=>new Map([...s.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>[m[0].match(/<loc>(.*?)<\/loc>/)[1],m[0]])),a=blocks(before),b=blocks(after);
+          assert.deepEqual([...a.keys()],[...b.keys()]);let changed=0;for(const[url,block]of b){if(a.get(url)===block)continue;assert.ok(['https://hossambahr.com/','https://hossambahr.com/en/'].includes(url));assert.match(block,/<lastmod>2026-12-05<\/lastmod>/);changed++;}assert.equal(changed,2);console.log({sitemapURLs:b.size,onlyHomepageDatesChanged:true});
+          JS
+      - name: Wait for exact deployed homepage HTML and CSS
+        if: github.ref == 'refs/heads/main'
+        run: |
+          node --input-type=module - <<'JS'
+          import{readFile}from'node:fs/promises';import assert from'node:assert/strict';
+          let ready=false;for(let attempt=0;attempt<36;attempt++){try{for(const [route,file]of[['/','index.html'],['/en/','en/index.html'],['/approved-home.css','approved-home.css']]){const r=await fetch('https://hossambahr.com'+route+'?cards='+process.env.GITHUB_SHA,{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);assert.equal(await r.text(),await readFile(file,'utf8'));}ready=true;break;}catch{await new Promise(r=>setTimeout(r,10000));}}assert.ok(ready,'Exact homepage release not deployed');console.log({revision:process.env.GITHUB_SHA,exactFiles:3});
+          JS
+      - name: Measure actual cards and preserve every browse destination
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/main ]; then export HB_BASE_URL=https://hossambahr.com; fi
+          HB_BROWSER_PATH="$(command -v chrome)" node scripts/home-card-proportions-browser.mjs
+      - name: Publish verified homepage outputs only
+        if: success() && github.ref != 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          node --input-type=module - <<'JS'
+          import{execFileSync}from'node:child_process';
+          const files=execFileSync('git',['diff','--name-only','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+          const html=new Set(['index.html','en/index.html','categories/health-insurance/index.html','categories/municipalities-local-licensing/index.html','dashboard/business/index.html','dashboard/emirates/index.html','dashboard/project/index.html']);
+          const allowed=p=>html.has(p)||p==='sitemap.xml'||/^artifacts\/.*\.json$/.test(p)||/^artifacts\/home-card-proportions\/(ar|en)-(390|1440)\.jpg$/.test(p);
+          for(const p of files)if(!allowed(p))throw Error('Unexpected generated file: '+p);
+          execFileSync('git',['add','--',...files,'artifacts/home-card-proportions']);
+          JS
+          git diff --cached --quiet || git commit -m "Publish verified compact homepage transaction labels [skip ci]"
+          git push origin HEAD:agent/home-card-proportions-20261205
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: homepage-card-proportions, path: artifacts/home-card-proportions}
