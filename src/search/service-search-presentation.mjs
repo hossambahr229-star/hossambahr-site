@@ -23,7 +23,7 @@ export function serviceSearchPresentation(service,locale,current={}){
  let subject=seoOverride?.title||stripSearchBrand(current.title||name);
  if(!seoOverride){
   if(!hasScope(subject,service,locale))subject+=' — '+scope;
-  if(guidance&&!(en?/\\bguide\\b|guidance|requirements/i.test(subject):/دليل|إرشاد|متطلبات/.test(subject)))subject+=en?' — Guide':' — دليل';
+  if(guidance&&!(en?/\bguide\b|guidance|requirements/i.test(subject):/دليل|إرشاد|متطلبات/.test(subject)))subject+=en?' — Guide':' — دليل';
   const tag=authorityTags[service.authority.id],tagToken=tag?.split(' ')[0];
   if(tag&&!new RegExp('(^|[^a-z0-9])'+tagToken+'([^a-z0-9]|$)','i').test(subject))subject+=' | '+tag;
  }
