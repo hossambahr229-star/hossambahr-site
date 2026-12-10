@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-05T15:15:46.991Z",
+  "generatedAt": "2026-12-10T17:44:14.288Z",
   "services": 203,
   "uniqueOfficialUrls": 251,
   "counts": {
-    "REACHABLE": 190,
+    "REACHABLE": 186,
     "ACCESS_RESTRICTED": 10,
     "TEMPORARILY_UNAVAILABLE": 0,
-    "NETWORK_UNVERIFIED": 51,
+    "NETWORK_UNVERIFIED": 55,
     "BROKEN": 0
   },
   "provenBroken": [],
@@ -456,9 +456,8 @@
         "official-cta",
         "page-official-route"
       ],
-      "status": 200,
-      "finalUrl": "https://www.dubaicustoms.gov.ae/en/mobile/Pages/ServiceDescription.aspx?serviceid=17",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://mohre.gov.ae/en/services/payment-of-the-bank-guarantee-amount-of-employment-agency-2022",
@@ -893,9 +892,8 @@
         "official-cta",
         "page-official-route"
       ],
-      "status": 200,
-      "finalUrl": "https://mohre.gov.ae/en/services/work-permits-of-golden-visa-holders-2022",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.mohre.gov.ae/en/services/mission-work-permit-2022",
@@ -1116,9 +1114,8 @@
       "kinds": [
         "official-information"
       ],
-      "status": 200,
-      "finalUrl": "https://www.mohre.gov.ae/en/services/work-permit-for-uae-national-trainees-2022",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://eservices.mohre.gov.ae/TasheelWeb/services/transactionentry/232",
@@ -1231,9 +1228,8 @@
       "kinds": [
         "official-information"
       ],
-      "status": 200,
-      "finalUrl": "https://www.mohre.gov.ae/en/services/part-time-work-permit-2022",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://eservices.mohre.gov.ae/TasheelWeb/services/transactionentry/184",
@@ -1818,9 +1814,8 @@
         "official-cta",
         "page-official-route"
       ],
-      "status": 200,
-      "finalUrl": "https://www.dubaicustoms.gov.ae/en/mobile/Pages/ServiceDescription.aspx?serviceid=18",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://www.mohre.gov.ae/en/services/temporary-work-permits-2022",
@@ -1971,9 +1966,8 @@
         "official-cta",
         "page-official-route"
       ],
-      "status": 200,
-      "finalUrl": "https://www.dubaicustoms.gov.ae/en/mobile/Pages/ServiceDescription.aspx?serviceid=54",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://hub.dm.gov.ae/link/servicedetails?ServiceCode=3170",
@@ -2369,7 +2363,7 @@
         "page-official-route"
       ],
       "status": 200,
-      "finalUrl": "https://gdrfad.gov.ae/en/services",
+      "finalUrl": "https://gdrfad.gov.ae/en/services/a58a973d-5b86-11ea-0320-0050569629e8",
       "result": "REACHABLE"
     },
     {
@@ -2596,8 +2590,9 @@
       "kinds": [
         "official-information"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://mohre.gov.ae/en/services/filing-a-labor-complaint-absence-from-work-2022",
+      "result": "REACHABLE"
     },
     {
       "url": "https://digital.fujairah.ae/public/portal/?department=/sites/FujairahFreeZone&service=1",
@@ -2609,8 +2604,9 @@
         "official-cta",
         "page-official-route"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "TimeoutError"
+      "status": 200,
+      "finalUrl": "https://digital.fujairah.ae/public/portal/?department=/sites/FujairahFreeZone&service=1",
+      "result": "REACHABLE"
     },
     {
       "url": "https://www.ajman.ae/ar/servicecatalog/services/2862",
@@ -2620,9 +2616,8 @@
       "kinds": [
         "official-information"
       ],
-      "status": 200,
-      "finalUrl": "https://www.ajman.ae/ar/servicecatalog/services/2862",
-      "result": "REACHABLE"
+      "result": "NETWORK_UNVERIFIED",
+      "reason": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://eservices.ajmanded.ae/en/Account/Login?ReturnUrl=%2Fen%2Fnewestablishment",
@@ -3050,7 +3045,7 @@
         "page-official-route"
       ],
       "status": 200,
-      "finalUrl": "https://www.gdrfad.gov.ae/en/services",
+      "finalUrl": "https://www.gdrfad.gov.ae/en/services/1fa97110-5b9e-11ea-0320-0050569629e8",
       "result": "REACHABLE"
     },
     {
@@ -3278,8 +3273,9 @@
         "official-cta",
         "page-official-route"
       ],
-      "result": "NETWORK_UNVERIFIED",
-      "reason": "UND_ERR_CONNECT_TIMEOUT"
+      "status": 200,
+      "finalUrl": "https://mohre.gov.ae/en/services/withdrawal-of-absconding-report-domestic-workers-the-employer-2022",
+      "result": "REACHABLE"
     },
     {
       "url": "https://www.gdrfad.gov.ae/en/services/a39eb4a3-5ba5-11ea-0320-0050569629e8",
@@ -3292,7 +3288,7 @@
         "page-official-route"
       ],
       "status": 200,
-      "finalUrl": "https://www.gdrfad.gov.ae/en/services",
+      "finalUrl": "https://www.gdrfad.gov.ae/en/services/a39eb4a3-5ba5-11ea-0320-0050569629e8",
       "result": "REACHABLE"
     },
     {
