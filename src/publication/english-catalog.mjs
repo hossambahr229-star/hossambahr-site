@@ -2,10 +2,6 @@ import {hasRecordedFact} from '../registry/recorded-fact-state.mjs';
 import {recordedDetailTranslations} from './recorded-detail-translations.mjs';
 export const emirateEnglish = value => ({'دبي':'Dubai','أبوظبي':'Abu Dhabi','الشارقة':'Sharjah','عجمان':'Ajman','رأس الخيمة':'Ras Al Khaimah','الفجيرة':'Fujairah','أم القيوين':'Umm Al Quwain','اتحادي':'Federal UAE','الإمارات عدا دبي':'UAE outside Dubai','الإمارات الخاضعة لمسار ICP (خارج دبي)':'ICP jurisdictions outside Dubai','اتحادي مع استثناءات الجهات التعليمية المحلية المنشورة':'Federal UAE; published local education exceptions apply'}[value] || value);
 export const englishServiceRoute = service => '/en'+service.internalRoute;
-export function englishServiceMetadata(service,title=service.name.en){
- if(service.slug==='abu-dhabi-trade-name-reservation')return{title:'Trade Name Reservation in Abu Dhabi | Official Guidance',description:'Find the Abu Dhabi trade name reservation route. ADDED guidance points you to the matching TAMM service; confirm its current requirements, government fees and processing time there.'};
- return{title,description:`Find the service, verified source and transaction pathway for ${title}.`};
-}
 export const escapeHtml = value => String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 export function englishDiscoveryRecords(services){
  return services.map(service=>({s:service.slug,u:englishServiceRoute(service),a:service.name.ar,e:service.name.en,m:service.emirate,i:service.authority.id,r:service.authority.ar,n:service.authority.en,c:service.classification.main,k:service.keywords,emirate:emirateEnglish(service.emirate)}));
