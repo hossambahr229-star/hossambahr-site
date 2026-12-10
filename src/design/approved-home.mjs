@@ -31,6 +31,166 @@ const quickSpecs=[
  ['add-remove-partner-dubai','إضافة أو انسحاب شريك · دبي','Add or withdraw a partner · Dubai','people'],
  ['register-renew-ejari-contract-dubai','تسجيل أو تجديد إيجاري','Register or renew Ejari','house'],
 ];
+// Short browse labels only; canonical names remain in title, accessible labels and expanded lists.
+export const homeTransactionLabels={
+  "issue-trade-license-dubai": [
+    "رخصة تجارية جديدة · دبي",
+    "New trade licence · Dubai"
+  ],
+  "renew-business-license-sharjah": [
+    "تجديد رخصة · الشارقة",
+    "Renew licence · Sharjah"
+  ],
+  "add-remove-partner-dubai": [
+    "إضافة أو انسحاب شريك · دبي",
+    "Partner changes · Dubai"
+  ],
+  "cancel-business-license-dubai": [
+    "إلغاء رخصة أو تصفية · دبي",
+    "Cancel/liquidate · Dubai"
+  ],
+  "amend-business-license-dubai": [
+    "تعديل رخصة · دبي",
+    "Amend licence · Dubai"
+  ],
+  "golden-residency-uae": [
+    "إقامة المستثمر الذهبية · دبي",
+    "Investor golden residence · Dubai"
+  ],
+  "تجديد-تصريح-إقامة-عبر-icp-خارج-دبي": [
+    "تجديد إقامة ICP · خارج دبي",
+    "Renew ICP residence · outside Dubai"
+  ],
+  "cancel-residency-permit-uae": [
+    "إلغاء إقامة · دبي",
+    "Cancel residence · Dubai"
+  ],
+  "new-work-permit-overseas-uae": [
+    "تصريح عمل من الخارج",
+    "Overseas work permit"
+  ],
+  "cancel-work-permit-uae": [
+    "إلغاء تصريح وعقد عمل",
+    "Cancel work permit and contract"
+  ],
+  "establishment-card-mohre-uae": [
+    "سجل منشأة لدى MOHRE",
+    "MOHRE establishment card"
+  ],
+  "family-residency-uae": [
+    "إقامة أفراد الأسرة · دبي",
+    "Family residence · Dubai"
+  ],
+  "تجديد-إقامة-أفراد-الأسرة-في-دبي": [
+    "تجديد إقامة الأسرة · دبي",
+    "Renew family residence · Dubai"
+  ],
+  "إصدار-إقامة-للوالدين-ضمن-الحالات-الإنسانية-في-دبي": [
+    "إقامة الوالدين الإنسانية · دبي",
+    "Parents: humanitarian residence · Dubai"
+  ],
+  "register-assess-food-item-dubai": [
+    "تسجيل وتقييم غذاء · دبي",
+    "Register and assess food · Dubai"
+  ],
+  "sira-new-security-activity-license-dubai": [
+    "ترخيص نشاط أمني · دبي",
+    "Security activity licence · Dubai"
+  ],
+  "sira-security-system-certification-dubai": [
+    "اعتماد نظام أمني · دبي",
+    "Security system certification · Dubai"
+  ],
+  "food-related-activity-permit-dubai": [
+    "تصريح نشاط غذائي · دبي",
+    "Food activity permit · Dubai"
+  ],
+  "new-building-permit-dubai": [
+    "تصريح مبنى جديد · دبي",
+    "New building permit · Dubai"
+  ],
+  "تصديق-مستند-شخصي-داخل-الإمارات": [
+    "تصديق مستند داخل الإمارات",
+    "Attest document inside UAE"
+  ],
+  "attestation-of-commercial-invoices-via-edas-2-0": [
+    "تصديق فاتورة أو منشأ · eDAS",
+    "Invoice or origin attestation · eDAS"
+  ],
+  "confirming-the-authenticity-of-equivalency": [
+    "التحقق من المعادلة أو التصديق",
+    "Verify equivalency or attestation"
+  ],
+  "register-renew-ejari-contract-dubai": [
+    "تسجيل أو تجديد إيجاري · دبي",
+    "Register or renew Ejari · Dubai"
+  ],
+  "dld-real-estate-ad-permit-dubai": [
+    "تصريح إعلان عقاري · دبي",
+    "Real estate ad permit · Dubai"
+  ],
+  "property-valuation-dubai": [
+    "تقييم عقار · دبي",
+    "Property valuation · Dubai"
+  ],
+  "renew-emirates-id-uae": [
+    "تجديد الهوية الإماراتية",
+    "Renew Emirates ID"
+  ],
+  "amend-family-data-icp": [
+    "تعديل بيانات الأسرة",
+    "Amend family data"
+  ],
+  "issue-emirates-id-uae": [
+    "إصدار الهوية لأول مرة",
+    "First Emirates ID"
+  ],
+  "corporate-tax-registration-uae": [
+    "التسجيل في ضريبة الشركات",
+    "Register corporate tax"
+  ],
+  "vat-registration-uae": [
+    "التسجيل في القيمة المضافة",
+    "Register for VAT"
+  ],
+  "domestic-worker-labour-complaint-mohre": [
+    "شكوى عمالية · عمالة مساعدة",
+    "Labour complaint · domestic worker"
+  ],
+  "register-labour-complaints-private-sector-employees": [
+    "شكوى عمالية · قطاع خاص",
+    "Labour complaint · private sector"
+  ],
+  "الاستعلام-عن-غرامات-ملف-أو-مكفول-في-دبي": [
+    "استعلام غرامات ملف/مكفول · دبي",
+    "Check file/sponsored-person fines · Dubai"
+  ],
+  "dubai-customs-business-registration": [
+    "تسجيل منشأة بجمارك دبي",
+    "Dubai Customs business registration"
+  ],
+  "submit-customs-declaration-dubai": [
+    "تقديم بيان جمركي · دبي",
+    "Submit customs declaration · Dubai"
+  ],
+  "vehicle-clearance-certificate-dubai-customs": [
+    "شهادة تخليص مركبة · جمارك دبي",
+    "Vehicle clearance · Dubai Customs"
+  ],
+  "pay-public-parking-fines-dubai": [
+    "سداد مخالفات المواقف · دبي",
+    "Pay parking fines · Dubai"
+  ],
+  "renew-driving-license-dubai": [
+    "تجديد رخصة القيادة · دبي",
+    "Renew driving licence · Dubai"
+  ],
+  "renew-vehicle-ownership-dubai": [
+    "تجديد ملكية مركبة · دبي",
+    "Renew vehicle ownership · Dubai"
+  ]
+};
+export const compactHomeTransactionLabel=(record,en=false)=>homeTransactionLabels[record.s]?.[en?1:0]||(en?record.e:record.a);
 export function approvedHomeModel(records){
  const ids=new Set();for(const r of records){if(!r.id||ids.has(r.id))throw Error('Duplicate/missing service identity');ids.add(r.id);}
  const preferred={business:['issue-trade-license-dubai','renew-business-license-sharjah','add-remove-partner-dubai','cancel-business-license-dubai','amend-business-license-dubai'],residence:['golden-residency-uae','تجديد-تصريح-إقامة-عبر-icp-خارج-دبي','cancel-residency-permit-uae'],work:['new-work-permit-overseas-uae','cancel-work-permit-uae','establishment-card-mohre-uae','employment-contract-uae'],approvals:['register-assess-food-item-dubai','sira-new-security-activity-license-dubai','sira-security-system-certification-dubai','food-related-activity-permit-dubai','new-building-permit-dubai'],family:['family-residency-uae','تجديد-إقامة-أفراد-الأسرة-في-دبي'],documents:['تصديق-مستند-شخصي-داخل-الإمارات','attestation-of-commercial-invoices-via-edas-2-0'],property:['register-renew-ejari-contract-dubai'],identity:['renew-emirates-id-uae','تجديد-الهوية-الإماراتية-أو-إصدارها-لأول-مرة']};
@@ -55,11 +215,11 @@ export function renderApprovedHomepage({records,summary,en=false}){
  const header=`<header class="ah-header"><a class="ah-brand" href="${p}/" aria-label="HOSSAM BAHR ${t('الرئيسية','Home')}"><b class="hb-master-mark" aria-hidden="true">HB</b><span>HOSSAM BAHR<small>${t('حسام بحر · معاملات الإمارات','UAE transactions platform')}</small></span></a><nav class="ah-desktop-nav" aria-label="${t('التنقل الرئيسي','Main navigation')}">${navLinks}</nav><div class="ah-header-actions"><a class="ah-language" href="${en?'/':'/en/'}" lang="${en?'ar':'en'}">${en?'AR':'EN'} ${icon('globe')}</a><a class="ah-account" data-account-link="true" href="${p}/auth/?return=${encodeURIComponent(p+'/')}">${icon('people')}${t('حسابي','Account')}</a></div><details class="ah-mobile-menu"><summary aria-label="${t('فتح قائمة التنقل','Open navigation')}">${icon('grid')}</summary><nav aria-label="${t('قائمة الهاتف','Mobile navigation')}">${navLinks}<a href="${p}/account/">${t('حسابي ومتابعة طلباتي','Account and requests')}</a><a href="${en?'/en/os/':'/command-center/'}">${t('مركز القيادة','Command Center')}</a></nav></details></header>`;
  const count=(value,ar,eng)=>`<div>${icon(ar==='إمارات'?'plane':ar==='جهة حكومية'?'government':ar==='خدمة منشورة'?'document':'buildings')}<strong>${Number(value).toLocaleString('en-US')}</strong><span>${t(ar,eng)}</span></div>`;
  const hero=`<section class="ah-hero platform-hero premium-home-hero" aria-labelledby="hero-title"><div class="ah-hero-copy"><p class="ah-kicker">HOSSAM BAHR OS</p><h1 id="hero-title">${t('جميع معاملاتك الحكومية في الإمارات… <em>في مكان واحد</em>','Your UAE government transactions… <em>all in one place</em>')}</h1><p>${t('اختر معاملتك، راجع متطلباتها، ثم اختر الإنجاز الحكومي أو مساعدتنا.','Choose your transaction, check its requirements, then choose government self-service or our assistance.')}</p><div class="ah-hero-actions"><a class="ah-primary" data-home-browse-entry href="#service-areas">${icon('grid')}${t('اختر مجال معاملتك','Choose your service area')} (${records.length})</a><a class="ah-secondary managed-path-action" href="${contact}">${t('اطلب تنفيذ معاملتك','Get transaction assistance')}</a><button class="ah-ai-entry" data-premium-ai-open aria-controls="premium-ai-panel" aria-expanded="false">${t('تحدث مع HB AI','Talk to HB AI')} ✦</button></div></div><div class="ah-platform-stats" aria-label="${t('نطاق السجل المنشور','Published catalog coverage')}">${count(records.length,'خدمة منشورة','published services')}${count(model.authorities.length,'جهة حكومية','government authorities')}${count(model.emirates.length,'إمارات','emirates')}${count(summary.activities,'نشاط اقتصادي بدبي','Dubai business activities')}</div></section>`;
- const direct=(r,label)=>`<a data-home-service="${escape(r.s)}" title="${escape(en?r.e:r.a)}" href="${escape(service(r))}">${escape(label|| (en?r.e:r.a))}</a>`;
+ const direct=(r,label)=>`<a data-home-service="${escape(r.s)}" title="${escape(en?r.e:r.a)}" aria-label="${escape(en?r.e:r.a)}" href="${escape(service(r))}">${escape(label|| (en?r.e:r.a))}</a>`;
  const quickLink=q=>`<a data-home-service="${escape(q.record.s)}" title="${escape(en?q.record.e:q.record.a)}" href="${escape(service(q.record))}">${icon(q.icon)}<span>${escape(en?q.en:q.ar)}</span></a>`;
  const quick=`<section class="ah-quick ah-shell" aria-labelledby="quick-title"><h2 id="quick-title">${t('معاملات شائعة','Common transactions')}<small>${t('اختر المعاملة مباشرة','Go directly to your transaction')}</small></h2><div class="ah-quick-lists"><nav class="ah-quick-grid" aria-label="${t('المعاملات المباشرة','Direct transactions')}">${model.quick.slice(0,6).map(quickLink).join('')}</nav><details class="ah-quick-more"><summary>${t('بقية المعاملات الشائعة','More common transactions')} (${model.quick.length-6})</summary><nav class="ah-quick-grid" aria-label="${t('المزيد من المعاملات','More transactions')}">${model.quick.slice(6).map(quickLink).join('')}</nav></details></div></section>`;
 
- const areas=`<section class="ah-areas ah-shell" id="service-areas" data-home-domains aria-labelledby="areas-title"><h2 id="areas-title">${t('اختر معاملتك الحكومية من جميع المجالات','Find your transaction in every service area')}</h2><div class="ah-area-grid">${model.areas.filter(g=>g.records.length).map(g=>`<article class="ah-area-card" data-home-area="${g.key}"><div class="ah-area-title">${icon(g.icon)}<h3>${escape(en?g.en:g.ar)}</h3><span>${g.records.length} ${t('خدمة','services')}</span></div><nav aria-label="${escape(en?g.en:g.ar)}">${g.records.slice(0,['business','approvals'].includes(g.key)?5:3).map(r=>direct(r)).join('')}</nav><details class="ah-area-all" id="home-area-${g.key}"><summary>${t('عرض جميع معاملات القسم','View every transaction')} (${g.records.length})</summary><ul>${g.records.map(r=>`<li>${direct(r)}</li>`).join('')}</ul><p><a href="${areaHref(g)}">${t('افتح دليل مجالات الخدمات','Open the service-area directory')} ←</a></p></details>${g.key==='approvals'?`<a class="ah-approval-entry" data-home-approvals href="${p}/approvals/">${t('استعرض الموافقات حسب النوع والجهة','Browse approvals by type and authority')} ←</a>`:''}</article>`).join('')}</div></section>`;
+ const areas=`<section class="ah-areas ah-shell" id="service-areas" data-home-domains aria-labelledby="areas-title"><h2 id="areas-title">${t('اختر معاملتك الحكومية من جميع المجالات','Find your transaction in every service area')}</h2><div class="ah-area-grid">${model.areas.filter(g=>g.records.length).map(g=>`<article class="ah-area-card" data-home-area="${g.key}"><div class="ah-area-title">${icon(g.icon)}<h3>${escape(en?g.en:g.ar)}</h3><span>${g.records.length} ${t('خدمة','services')}</span></div><nav aria-label="${escape(en?g.en:g.ar)}">${g.records.slice(0,['business','approvals'].includes(g.key)?5:3).map(r=>direct(r,compactHomeTransactionLabel(r,en))).join('')}</nav><details class="ah-area-all" id="home-area-${g.key}"><summary>${t('عرض جميع معاملات القسم','View every transaction')} (${g.records.length})</summary><ul>${g.records.map(r=>`<li>${direct(r)}</li>`).join('')}</ul><p><a href="${areaHref(g)}">${t('افتح دليل مجالات الخدمات','Open the service-area directory')} ←</a></p></details>${g.key==='approvals'?`<a class="ah-approval-entry" data-home-approvals href="${p}/approvals/">${t('استعرض الموافقات حسب النوع والجهة','Browse approvals by type and authority')} ←</a>`:''}</article>`).join('')}</div></section>`;
  const emirates=`<section class="ah-emirates ah-shell" id="home-emirates" data-hb-emirates aria-labelledby="emirates-title"><div class="ah-section-heading"><div><h2 id="emirates-title">${t('الخدمات حسب الإمارة','Services by emirate')}</h2><p>${t('الخدمات المحلية والاتحادية المنطبقة؛ التفاصيل والاختصاص موضحان في كل خدمة.','Applicable local and federal services; jurisdiction and scope are shown on each service.')}</p></div>${icon('plane')}</div><div class="ah-emirate-grid">${model.emirates.map(g=>`<a class="ah-emirate ah-emirate-${g.key}" href="${p}/services/#emirate-${g.key}" data-home-emirate="${g.key}">${icon('government')}<strong>${escape(en?g.en:g.ar)}</strong><span>${g.records.length} ${t('خدمة في السجل','catalog services')}</span></a>`).join('')}</div><p class="ah-note"><a href="${p}/services/#emirate-conditional">${t('خدمات اتحادية باستثناءات محلية: راجع الاختصاص قبل اختيار المسار','Federal services with local exceptions: check jurisdiction before choosing a pathway')}</a></p></section>`;
  const preferred=['icp','mohre','det-dubai','gdrfa-dubai','dld-rera','rta-dubai'];
  const ordered=[...preferred.map(id=>model.authorities.find(a=>a.key===id)).filter(Boolean),...model.authorities.filter(a=>!preferred.includes(a.key))];
