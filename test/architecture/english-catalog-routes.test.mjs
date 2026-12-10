@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {englishDiscoveryRecords,englishServiceRoute,serviceCard,officialExcerpt} from '../../src/publication/english-catalog.mjs';
+import {englishDiscoveryRecords,englishServiceRoute,serviceCard,officialExcerpt,englishServiceMetadata} from '../../src/publication/english-catalog.mjs';
 import {rankServices} from '../../intent-search.js';
 const registry=JSON.parse(readFileSync(new URL('../../src/registry/published-services.json',import.meta.url),'utf8'));
 const translations=JSON.parse(readFileSync(new URL('../../src/registry/service-title-translations.json',import.meta.url),'utf8'));
@@ -17,4 +17,14 @@ test('unavailable facts are explicit and original source text is labelled and es
  assert.ok(!officialExcerpt('Fees','غير موثق بعد').includes('blockquote'));
  const html=officialExcerpt('Conditions','<script>example</script>');
  assert.ok(html.includes('original language'));assert.ok(html.includes('lang="ar" dir="rtl"'));assert.ok(!html.includes('<script>'));
+});
+
+test('Abu Dhabi trade-name search metadata matches intent and stays explicit about official guidance',()=>{
+ const service=services.find(item=>item.slug==='abu-dhabi-trade-name-reservation');
+ const seo=englishServiceMetadata(service);
+ assert.equal(seo.title,'Trade Name Reservation in Abu Dhabi | Official Guidance');
+ assert.match(seo.description,/Abu Dhabi trade name reservation route/);
+ assert.match(seo.description,/ADDED guidance/);
+ assert.match(seo.description,/matching TAMM service/);
+ assert.doesNotMatch(seo.description,/apply directly|guaranteed|fixed fee/i);
 });
