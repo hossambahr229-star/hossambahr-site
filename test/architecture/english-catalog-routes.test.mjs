@@ -27,4 +27,9 @@ test('Abu Dhabi trade-name search metadata matches intent and stays explicit abo
  assert.match(seo.description,/ADDED guidance/);
  assert.match(seo.description,/matching TAMM service/);
  assert.doesNotMatch(seo.description,/apply directly|guaranteed|fixed fee/i);
+ const generated=readFileSync(new URL('../../en/services/abu-dhabi-trade-name-reservation/index.html',import.meta.url),'utf8');
+ assert.equal((generated.match(/<title>/g)||[]).length,1);
+ assert.ok(generated.includes('<title>'+seo.title+' | HOSSAM BAHR</title>'));
+ assert.ok(generated.includes('<meta name="description" content="'+seo.description+'">'));
+ assert.ok(generated.includes('<meta property="og:description" content="'+seo.description+'">'));
 });
