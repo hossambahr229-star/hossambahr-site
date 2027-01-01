@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {apply,origin,priorities,structuredData} from '../src/publication/apply-ai-discoverability.mjs';
+import {apply,origin,priorities,structuredData,discoverabilityReleaseDate,discoverabilityRoutes,refreshDiscoverabilitySitemap} from '../src/publication/apply-ai-discoverability.mjs';
 const root=resolve(import.meta.dirname,'..');
 const load=route=>readFile(join(root,route.slice(1),'index.html'),'utf8');
 const find=(html,type)=>structuredData(html).filter(n=>n['@type']===type);
@@ -60,4 +60,21 @@ test('legacy structured-data cleanup runs before service presentation captures e
  const search=scripts.build.indexOf('apply-service-search-presentation.mjs');
  const final=scripts.build.indexOf('node src/publication/apply-ai-discoverability.mjs && node --test');
  assert.ok(preparation>=0&&preparation<search&&search<final);
+});
+test('recorded visibility release touches only exact canonical URLs and preserves later dates',()=>{
+ const entries=discoverabilityRoutes.map((route,i)=>'<url><loc>'+origin+route+'</loc>'+(i===0?'':i===1?'<lastmod>2027-01-03T12:00:00+04:00</lastmod>':'<lastmod>2026-12-05</lastmod>')+'</url>');
+ const other='<url><loc>'+origin+'/faq/</loc><lastmod>2026-11-01</lastmod></url>';
+ const input='<urlset>'+entries.join('\n')+other+'</urlset>',r=refreshDiscoverabilitySitemap(input);
+ assert.equal(discoverabilityRoutes.length,28);assert.equal(new Set(discoverabilityRoutes).size,28);
+ assert.equal(r.changed,27);assert.equal(r.preservedLater,1);
+ assert.match(r.xml,/<lastmod>2027-01-03T12:00:00\+04:00<\/lastmod>/);
+ assert.ok(r.xml.endsWith(other+'</urlset>'));assert.equal([...r.xml.matchAll(/<lastmod>2027-01-02<\/lastmod>/g)].length,27);
+ assert.equal(refreshDiscoverabilitySitemap(r.xml).xml,r.xml);
+ assert.throws(()=>refreshDiscoverabilitySitemap(input.replace(entries[0],'')),/Missing/);
+ assert.throws(()=>refreshDiscoverabilitySitemap(input.replace('</urlset>',entries[0]+'</urlset>')),/duplicate/);
+});
+test('published 28 canonical entries carry the verified release date without adding new URLs',()=>{
+ const map=new Map([...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>[m[0].match(/<loc>([^<]+)<\/loc>/)[1],m[0]]));
+ for(const route of discoverabilityRoutes){const block=map.get(origin+route);assert.ok(block,route);assert.ok(block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.slice(0,10)>=discoverabilityReleaseDate,route);}
+ assert.equal(refreshDiscoverabilitySitemap(sitemap).changed,0);
 });

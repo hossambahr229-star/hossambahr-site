@@ -17,6 +17,7 @@ Goal: improve discoverability of HOSSAM BAHR as an independent provider of UAE t
 - Twelve priority transaction guides in both languages: a WebPage published by the independent organization, with the applicable government service and authority described separately. Reuse verified registry links, not invented pricing or claims.
 - Optional llms.txt lists public canonical resources and bilingual links; not an official OpenAI indexing requirement.
 - Build generates the same changes; repeat-run check and node tests are the acceptance gate.
+- The 2027-01-02 release of PR #668 is recorded as the sitemap lastmod for its 28 canonical pages. It updates only stale or missing dates, preserves later dates and all unrelated entries, and is not a new review of government facts. Repeated builds do not refresh it.
 - No advertising claims, reviews, physical address, regulatory accreditation, or ranking guarantee added.
 
 ## Measurement
