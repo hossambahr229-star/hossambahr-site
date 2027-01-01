@@ -3,6 +3,28 @@ import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 export const origin='https://hossambahr.com';
 export const priorities=['issue-trade-license-dubai','renew-business-license-dubai','cancel-business-license-dubai','family-residency-uae','golden-residency-uae','renew-emirates-id-uae','new-work-permit-overseas-uae','cancel-work-permit-uae','transfer-work-permit-uae','establishment-card-mohre-uae','register-renew-ejari-contract-dubai','cancel-residency-permit-uae'];
+// Actual publication of PR #668, not a government-fact review or a build timestamp.
+export const discoverabilityReleaseDate='2027-01-02';
+export const discoverabilityRoutes=['','/en'].flatMap(prefix=>[prefix+'/',prefix+'/contact/',...priorities.map(slug=>prefix+'/services/'+slug+'/')]);
+export function refreshDiscoverabilitySitemap(sitemap){
+ const targets=new Set(discoverabilityRoutes.map(route=>origin+route)),seen=new Set();
+ let changed=0,preservedLater=0;
+ const xml=sitemap.replace(/<url>[\s\S]*?<\/url>/g,block=>{
+  const loc=block.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if(!targets.has(loc))return block;
+  assert.ok(!seen.has(loc),loc+' duplicate sitemap entry');seen.add(loc);
+  const dates=[...block.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)];
+  assert.ok(dates.length<=1,loc+' duplicate lastmod');
+  const prior=dates[0]?.[1],day=prior?.slice(0,10);
+  const validDay=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&!Number.isNaN(Date.parse(day+'T00:00:00Z'))&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;
+  if(validDay&&day>=discoverabilityReleaseDate){if(day>discoverabilityReleaseDate)preservedLater++;return block;}
+  changed++;
+  const tag='<lastmod>'+discoverabilityReleaseDate+'</lastmod>';
+  return prior!==undefined?block.replace(dates[0][0],tag):block.replace('</loc>','</loc>'+tag);
+ });
+ assert.equal(seen.size,targets.size,'Missing discoverability release sitemap URL');
+ return {xml,changed,preservedLater};
+}
 const publisher={'@id':origin+'/#organization'},site={'@id':origin+'/#website'};
 const descriptions={
  ar:'حسام بحر لتخليص ومتابعة المعاملات في دبي والإمارات. دليل مستقل للرخص التجارية وتأسيس الشركات والإقامات والهوية وتصاريح العمل، مع المصادر الرسمية وخيار طلب المساعدة.',
@@ -123,6 +145,11 @@ export async function apply(root,{checkOnly=false}={}){
  const txt=['# HOSSAM BAHR','', '> Independent UAE transaction preparation and follow-up service, not a government authority. Official requirements, government fees and decisions remain with the responsible authority. Assistance fees are agreed separately.','','## Arabic and English','', '- [Arabic homepage]('+origin+'/)', '- [English homepage]('+origin+'/en/)', '- [Request assistance]('+origin+'/contact/)', '- [Request assistance (English)]('+origin+'/en/contact/)', '- [Service directory]('+origin+'/services/)', '- [Service directory (English)]('+origin+'/en/services/)', '- [Verification methodology]('+origin+'/methodology/)', '- [FAQ]('+origin+'/faq/)', '- [FAQ (English)]('+origin+'/en/faq/)','','## Priority transaction guides','',...priorities.flatMap(slug=>{const r=records.get(slug);return ['- ['+r.name.ar+']('+origin+r.internalRoute+')','- ['+r.name.en+']('+origin+'/en'+r.internalRoute+')'];}),'','## Site map','', '- [XML sitemap]('+origin+'/sitemap.xml)','','Each transaction guide identifies its government authority and official source. Published fee and eligibility information must be checked against that source before applying or paying.',''].join('\n');
  const llms=join(root,'llms.txt');
  if(checkOnly)assert.equal(await readFile(llms,'utf8'),txt,'llms.txt stale');else await writeFile(llms,txt);
- return {pages:4+priorities.length*2,transactions:priorities.length,changed,referenceDirectory:'llms.txt'};
+ // Update only the actual released canonical pages, after the full sitemap
+ // sanitizer. Do not alter route membership or refresh dates on later builds.
+ const sitemapRelease=refreshDiscoverabilitySitemap(sitemap);
+ if(checkOnly)assert.equal(sitemapRelease.xml,sitemap,'discoverability release sitemap dates stale');
+ else if(sitemapRelease.changed)await writeFile(join(root,'sitemap.xml'),sitemapRelease.xml);
+ return {pages:4+priorities.length*2,transactions:priorities.length,changed,referenceDirectory:'llms.txt',sitemapLastmodChanged:sitemapRelease.changed,sitemapLaterDatesPreserved:sitemapRelease.preservedLater};
 }
 if(process.argv[1]&&resolve(process.argv[1])===new URL(import.meta.url).pathname){const root=resolve(import.meta.dirname,'../..');console.log(JSON.stringify(process.argv.includes('--prepare')?await prepareServiceBodies(root):await apply(root,{checkOnly:process.argv.includes('--check')})));}
