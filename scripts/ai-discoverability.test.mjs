@@ -54,3 +54,10 @@ test('optional public directory references indexable routes and states it is ind
  for(const m of txt.matchAll(/\]\((https:[^)]+)\)/g)){assert.ok(m[1]===origin+'/sitemap.xml'||urls.has(m[1]),m[1]);}
  assert.doesNotMatch(txt,/\/auth\/|\/account\/|\/owner\/|\/os\//);
 });
+test('legacy structured-data cleanup runs before service presentation captures exact body hashes',async()=>{
+ const {scripts}=JSON.parse(await readFile(join(root,'package.json'),'utf8'));
+ const preparation=scripts.build.indexOf('apply-ai-discoverability.mjs --prepare');
+ const search=scripts.build.indexOf('apply-service-search-presentation.mjs');
+ const final=scripts.build.indexOf('node src/publication/apply-ai-discoverability.mjs && node --test');
+ assert.ok(preparation>=0&&preparation<search&&search<final);
+});

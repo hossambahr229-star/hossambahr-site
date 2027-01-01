@@ -57,6 +57,23 @@ function assistanceSection(locale,records){
  const items=slugs.map(slug=>{const r=records.get(slug);return '<li><a href="'+escape(prefix+r.internalRoute)+'">'+escape(r.name[locale])+'</a></li>';}).join('');
  return '<section data-hb-ai-discoverability="services"><h2>'+(ar?'خدمات تخليص المعاملات في دبي والإمارات':'Government transaction assistance and PRO services in Dubai and the UAE')+'</h2><p>'+(ar?'يمكنك مراجعة شروط المعاملة والمستندات والرسوم الحكومية المنشورة قبل أن تطلب مساعدتنا. نحدد الجهة المناسبة حسب الإمارة ونوع الطلب.':'Review the published government requirements, documents and fees before requesting our help. The relevant authority depends on the emirate and type of transaction.')+'</p><ul>'+items+'</ul><p>'+(ar?'الأتعاب الخاصة بالمساعدة تُحدد بعد مراجعة الطلب، بصورة منفصلة عن الرسوم الحكومية. القرار النهائي لدى الجهة المختصة.':'Assistance fees are agreed after reviewing your request and are separate from government charges. The responsible authority makes the final decision.')+'</p><a href="'+prefix+'/services/">'+(ar?'دليل جميع الخدمات':'Browse all service guides')+'</a></section>';
 }
+// Normalize legacy service identity before the existing search-presentation
+// stage records exact body hashes. The final stage changes only metadata.
+export async function prepareServiceBodies(root){
+ const {services}=JSON.parse(await readFile(join(root,'src/registry/published-services.json'),'utf8'));
+ const records=new Map(services.map(r=>[r.slug,r]));
+ let changed=0;
+ for(const slug of priorities)for(const prefix of ['','/en']){
+  const r=records.get(slug);assert.ok(r?.verificationStatus==='VERIFIED',slug);
+  const route=prefix+r.internalRoute, file=join(root,route.slice(1),'index.html');
+  const before=await readFile(file,'utf8');assertCanonical(before,route);
+  const after=removeReplacedData(before,route,'service');
+  const strip=s=>s.slice(s.indexOf('</head>')+7).replace(ldRegex,'');
+  assert.equal(strip(after),strip(before),route+' visible content modified during preparation');
+  if(after!==before){await writeFile(file,after);changed++;}
+ }
+ return {preparedPages:priorities.length*2,changed};
+}
 export async function apply(root,{checkOnly=false}={}){
  const {services}=JSON.parse(await readFile(join(root,'src/registry/published-services.json'),'utf8'));
  const records=new Map(services.map(s=>[s.slug,s]));
@@ -97,7 +114,7 @@ export async function apply(root,{checkOnly=false}={}){
    }
    html=html.replace('</head>',jsonLd(nodes)+'</head>');
    assertCanonical(html,route);
-   const visible=h=>h.slice(h.indexOf('</head>')+7).replace(ldRegex,'').replace(ownSection,'');
+   const visible=h=>h.slice(h.indexOf('</head>')+7).replace(kind==='service'?/$^/g:ldRegex,'').replace(ownSection,'');
    assert.equal(visible(html),visible(before),route+' original visible content or logic changed');
    if(checkOnly)assert.equal(html,before,route+' generated data are stale');else if(html!==before){await writeFile(file,html);changed.push(route);}
   }
@@ -108,4 +125,4 @@ export async function apply(root,{checkOnly=false}={}){
  if(checkOnly)assert.equal(await readFile(llms,'utf8'),txt,'llms.txt stale');else await writeFile(llms,txt);
  return {pages:4+priorities.length*2,transactions:priorities.length,changed,referenceDirectory:'llms.txt'};
 }
-if(process.argv[1]&&resolve(process.argv[1])===new URL(import.meta.url).pathname)console.log(JSON.stringify(await apply(resolve(import.meta.dirname,'../..'),{checkOnly:process.argv.includes('--check')})));
+if(process.argv[1]&&resolve(process.argv[1])===new URL(import.meta.url).pathname){const root=resolve(import.meta.dirname,'../..');console.log(JSON.stringify(process.argv.includes('--prepare')?await prepareServiceBodies(root):await apply(root,{checkOnly:process.argv.includes('--check')})));}
