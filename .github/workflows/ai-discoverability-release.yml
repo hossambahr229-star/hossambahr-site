@@ -1,0 +1,27 @@
+name: AI Discoverability Release Gate
+on:
+  pull_request:
+    paths: ['src/publication/apply-ai-discoverability.mjs','scripts/ai-discoverability*','scripts/verify-ai-discoverability-live.mjs','src/registry/published-services.json','index.html','en/index.html','contact/**','en/contact/**','services/**','en/services/**','robots.txt','sitemap.xml','llms.txt','.github/workflows/ai-discoverability-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: node --check scripts/verify-ai-discoverability-live.mjs
+      - run: node --test scripts/ai-discoverability.test.mjs
+  production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: node scripts/verify-ai-discoverability-live.mjs
